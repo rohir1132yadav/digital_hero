@@ -1,0 +1,35 @@
+<section class="featured-collections">
+  <h2>{{ section.settings.title }}</h2>
+  <div class="collections-grid">
+    {% for collection in section.settings.collections %}
+      <div class="collection-item">
+        <a href="{{ collection.url }}">
+          {% if collection.image %}
+            <img src="{{ collection.image | image_url: width: 400, height: 400 }}" alt="{{ collection.title }}" width="400" height="400">
+          {% endif %}
+          <h3>{{ collection.title }}</h3>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "limit": 4
+    }
+  ]
+}
+{% endschema %}

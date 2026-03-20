@@ -1,0 +1,36 @@
+<section class="featured-products">
+  <h2>{{ section.settings.title }}</h2>
+  <div class="products-grid">
+    {% for product in section.settings.products %}
+      <div class="product-item">
+        <a href="{{ product.url }}">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 400, height: 400 }}" alt="{{ product.title }}" width="400" height="400">
+          {% endif %}
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.price | money }}</p>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 4
+    }
+  ]
+}
+{% endschema %}
